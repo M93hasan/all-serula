@@ -63,7 +63,6 @@ footer{padding-bottom:110px}
 <script>
 const featured=[
 {id:'nesting',name:'SERULA Nesting',icon:'▦',logo:'https://serula.site/serula-logo.svg',description:'DXF yerleşim ve kesim optimizasyonu.',status:'Web uygulaması',url:'/nesting/',action:'Uygulamayı aç',repo:'nesting'},
-{id:'nesting-pc',name:'SERULA Nesting Pro PC',icon:'▣',logo:'https://serula.site/serula-logo.svg',description:'Windows için online ve offline nesting.',status:'Windows',url:'https://github.com/M93hasan/serula-nesting-pro-pc/releases/latest',action:'İndirme sayfası',repo:'serula-nesting-pro-pc'},
 {id:'seslen',name:'Seslen App',icon:'◉',logo:'https://seslen-staging.m93hasan.workers.dev/icon.svg',description:'iPhone üzerinden Android TV’ye sesli ve yazılı mesaj.',status:'Test sürümü · cihaz doğrulaması gerekli',url:'/seslen/',action:'Test uygulamasını aç',download:'https://github.com/M93hasan/seslen/releases/tag/v0.4.1-test-20261110',repo:'seslen'},
 {id:'browser',name:'SERULA Browser',icon:'◎',logo:'/api/serula-browser-logo',description:'Kumandayla kullanılabilen Android TV tarayıcısı ve video oynatıcı.',status:'Android TV test sürümü · gerçek cihaz doğrulaması bekliyor',url:'https://raw.githubusercontent.com/M93hasan/serula-bowser/main/downloads/Serula-Bowser-debug.apk',action:'Android TV test APK’sını indir',repo:'serula-bowser'}
 ];
@@ -89,7 +88,7 @@ if (path) {
 }
 if (!worker) {
   featured[0].url = 'https://serula.site/';
-  featured[2].url = 'https://seslen-staging.m93hasan.workers.dev';
+  featured[1].url = 'https://seslen-staging.m93hasan.workers.dev';
 }
 
 function element(tag, value, className) {
