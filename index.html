@@ -133,9 +133,12 @@ function render() {
 }
 async function publicRepos() {
   if (worker) {
-    const response = await fetch(api, {cache:'no-store'});
-    if (!response.ok) throw new Error('GitHub');
-    return response.json();
+    try {
+      const response = await fetch(api, {cache:'no-store'});
+      if (response.ok) return await response.json();
+    } catch {
+      // Continue with the public GitHub API when the catalog service is unavailable.
+    }
   }
   const repos = [];
   for (let page = 1; ; page++) {
