@@ -28,6 +28,8 @@ input::placeholder{color:var(--muted)}
 .app:nth-child(4n+2) .icon{background:linear-gradient(145deg,#ffffff65,transparent 75%),var(--lilac)}
 .app:nth-child(4n+3) .icon{background:linear-gradient(145deg,#ffffff65,transparent 75%),var(--mint)}
 .app:nth-child(4n+4) .icon{background:linear-gradient(145deg,#ffffff65,transparent 75%),var(--blue)}
+.icon{overflow:hidden}
+.icon img{display:block;width:100%;height:100%;object-fit:contain}
 .name{max-width:140px;font-size:.85rem;font-weight:550;line-height:1.35;overflow-wrap:anywhere}
 @media(hover:hover){.app:hover .icon{transform:translateY(-5px);box-shadow:inset 0 1px 1px #ffffffb0,0 18px 32px var(--shadow)}}
 .app:active .icon{transform:scale(.94)}
@@ -60,10 +62,10 @@ footer{padding-bottom:110px}
 <footer class="shell sr-only"><p id="sync" role="status">GitHub projeleri yükleniyor…</p></footer>
 <script>
 const featured=[
-{id:'nesting',name:'SERULA Nesting',icon:'▦',description:'DXF yerleşim ve kesim optimizasyonu.',status:'Web uygulaması',url:'/nesting/',action:'Uygulamayı aç',repo:'nesting'},
-{id:'nesting-pc',name:'SERULA Nesting Pro PC',icon:'▣',description:'Windows için online ve offline nesting.',status:'Windows',url:'https://github.com/M93hasan/serula-nesting-pro-pc/releases/latest',action:'İndirme sayfası',repo:'serula-nesting-pro-pc'},
-{id:'seslen',name:'Seslen App',icon:'◉',description:'iPhone üzerinden Android TV’ye sesli ve yazılı mesaj.',status:'Test sürümü · cihaz doğrulaması gerekli',url:'/seslen/',action:'Test uygulamasını aç',download:'https://github.com/M93hasan/seslen/releases/tag/v0.4.1-test-20261110',repo:'seslen'},
-{id:'browser',name:'SERULA Browser',icon:'◎',description:'Kumandayla kullanılabilen Android TV tarayıcısı ve video oynatıcı.',status:'Android TV test sürümü · gerçek cihaz doğrulaması bekliyor',url:'https://raw.githubusercontent.com/M93hasan/serula-bowser/main/downloads/Serula-Bowser-debug.apk',action:'Android TV test APK’sını indir',repo:'serula-bowser'}
+{id:'nesting',name:'SERULA Nesting',icon:'▦',logo:'https://serula.site/serula-logo.svg',description:'DXF yerleşim ve kesim optimizasyonu.',status:'Web uygulaması',url:'/nesting/',action:'Uygulamayı aç',repo:'nesting'},
+{id:'nesting-pc',name:'SERULA Nesting Pro PC',icon:'▣',logo:'https://serula.site/serula-logo.svg',description:'Windows için online ve offline nesting.',status:'Windows',url:'https://github.com/M93hasan/serula-nesting-pro-pc/releases/latest',action:'İndirme sayfası',repo:'serula-nesting-pro-pc'},
+{id:'seslen',name:'Seslen App',icon:'◉',logo:'https://seslen-staging.m93hasan.workers.dev/icon.svg',description:'iPhone üzerinden Android TV’ye sesli ve yazılı mesaj.',status:'Test sürümü · cihaz doğrulaması gerekli',url:'/seslen/',action:'Test uygulamasını aç',download:'https://github.com/M93hasan/seslen/releases/tag/v0.4.1-test-20261110',repo:'seslen'},
+{id:'browser',name:'SERULA Browser',icon:'◎',logo:'/api/serula-browser-logo',description:'Kumandayla kullanılabilen Android TV tarayıcısı ve video oynatıcı.',status:'Android TV test sürümü · gerçek cihaz doğrulaması bekliyor',url:'https://raw.githubusercontent.com/M93hasan/serula-bowser/main/downloads/Serula-Bowser-debug.apk',action:'Android TV test APK’sını indir',repo:'serula-bowser'}
 ];
 
 const reserved = new Set(['all-serula','admin','account','login','register','downloads','api','status','google-login','google-login.html','assets','examples','dxf-nesting','lazer-kesim-nesting','cnc-nesting','nesting-rehberi','bridge.html','serula-logo.svg','favicon.ico','deploy-version.txt']);
@@ -114,18 +116,35 @@ function render() {
   const items = [...featured, ...projects].filter(app => path
     ? path === app.id.toLowerCase() || path === app.repo.toLowerCase()
     : [app.name, app.description, app.status].join(' ').toLocaleLowerCase('tr').includes(query));
+  const logoVersion = Math.floor(Date.now() / 300000);
   const key = JSON.stringify(items);
   if (key !== rendered) {
     rendered = key;
     root.replaceChildren(...items.map(app => {
       const source = 'https://github.com/M93hasan/' + encodeURIComponent(app.repo);
       const card = link(app.url || source, '', 'app');
-      card.title = app.action ? app.name + ' · ' + app.action : app.name + ' · GitHub';
+      card.title = app.url && app.action ? app.name + ' · ' + app.action : app.name + ' · GitHub';
       const icon = element('span', app.icon, 'icon');
       icon.setAttribute('aria-hidden', 'true');
+      const website = websiteUrl(app.url);
+      const logo = app.logo || (website ? new URL('/favicon.ico', website).href : '');
+      if (logo) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.dataset.logo = logo;
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('load', () => { img.hidden = false; icon.replaceChildren(img); });
+        img.addEventListener('error', () => { img.hidden = true; icon.replaceChildren(document.createTextNode(app.icon), img); });
+        icon.replaceChildren(img);
+      }
       card.append(icon, element('span', app.name, 'name'));
       return card;
     }));
+  }
+  for (const img of root.querySelectorAll('img[data-logo]')) {
+    const source = new URL(img.dataset.logo, location.href);
+    source.searchParams.set('serula_logo_v', logoVersion);
+    if (img.src !== source.href) img.src = source.href;
   }
   if (path && items.length) document.querySelector('h1').textContent = items[0].name;
   empty.hidden = items.length > 0 || (path && loading);

@@ -42,6 +42,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const { pathname } = url;
+    if (pathname === "/api/serula-browser-logo") return browserLogo(request);
     if (pathname === catalogPath) return catalog(request, ctx);
     if (pathname === "/seslen" || pathname.startsWith("/seslen/")) return serveSeslen(request, url, env.SESLEN);
     if (pathname === "/nesting" || (pathname === "/" && url.searchParams.get("google") === "ok")) {
@@ -102,4 +103,29 @@ async function serveSeslen(request, url, service) {
     return new Response(body, { status: scopedResponse.status, headers });
   }
   return scopedResponse;
+}
+async function browserLogo(request) {
+  if (!["GET", "HEAD"].includes(request.method)) return new Response(null, {status:405});
+  try {
+    const response = await fetch("https://raw.githubusercontent.com/M93hasan/serula-bowser/main/app/src/main/res/drawable/banner.xml", {
+      cf: {cacheTtl:300, cacheEverything:true},
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) return new Response(null, {status:502});
+    const xml = await response.text();
+    const width = xml.match(/android:viewportWidth="([0-9.]+)"/)?.[1];
+    const height = xml.match(/android:viewportHeight="([0-9.]+)"/)?.[1];
+    const paths = [...xml.matchAll(/<path\b([^>]+)\/?\s*>/g)].map(match => {
+      const fill = match[1].match(/android:fillColor="(#[a-fA-F0-9]{6})"/)?.[1];
+      const data = match[1].match(/android:pathData="([a-zA-Z0-9., +\-]+)"/)?.[1];
+      return fill && data ? '<path fill="' + fill + '" d="' + data + '"/>' : '';
+    }).join('');
+    if (!width || !height || !paths) return new Response(null, {status:502});
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '">' + paths + '</svg>';
+    return new Response(request.method === "HEAD" ? null : svg, {
+      headers: {"Content-Type":"image/svg+xml", "Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}
+    });
+  } catch {
+    return new Response(null, {status:502});
+  }
 }
