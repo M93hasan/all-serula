@@ -14,8 +14,8 @@ async function refreshCatalog() {
       signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) throw new Error("GitHub returned " + response.status);
-    for (const { name, description, language, fork, archived, private: isPrivate } of await response.json()) {
-      if (!isPrivate) repos.push({name, description, language, fork, archived});
+    for (const { name, description, language, fork, archived, homepage, private: isPrivate } of await response.json()) {
+      if (!isPrivate) repos.push({name, description, language, fork, archived, homepage});
     }
     if (!response.headers.get("Link")?.includes('rel="next"')) break;
   }

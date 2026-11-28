@@ -101,6 +101,14 @@ function link(url, label, className) {
   node.href = url;
   return node;
 }
+function websiteUrl(value) {
+  try {
+    const url = new URL(value);
+    return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+  } catch {
+    return '';
+  }
+}
 function render() {
   const query = search.value.trim().toLocaleLowerCase('tr');
   const items = [...featured, ...projects].filter(app => path
@@ -148,6 +156,7 @@ async function refresh() {
       return !repo.private && !reserved.has(name) && !featuredNames.has(name);
     }).map(repo => ({
       id:repo.name, repo:repo.name, name:repo.name, icon:'◇',
+      url:websiteUrl(repo.homepage), action:'Web sitesini aç',
       description:repo.description || 'Açık GitHub deposu.',
       status:[repo.language, repo.fork && 'Fork', repo.archived && 'Arşiv'].filter(Boolean).join(' · ') || 'GitHub'
     }));
