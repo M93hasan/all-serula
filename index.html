@@ -6,44 +6,58 @@
 <meta name="theme-color" content="#edf0fc">
 <title>ALL SERULA | Uygulama Merkezi</title>
 <style>
-:root{color-scheme:light dark;--ink:#14213d;--muted:#43516d;--glass:#ffffff85;--line:#ffffffce;--shadow:#28397120;--accent:#244cc7;--pill:#ffffff9c;--base:#edf0fc;--blue:#aaccff;--lilac:#dfc3fa;--mint:#b3f1e5}
-@media(prefers-color-scheme:dark){:root{--ink:#f4f6ff;--muted:#c5cde5;--glass:#222c48b8;--line:#8491bd52;--shadow:#090f24a6;--accent:#b5c8ff;--pill:#383f65c9;--base:#11172b;--blue:#253c77;--lilac:#4e2c64;--mint:#16464f}}
+:root{color-scheme:light dark;--ink:#14213d;--muted:#43516d;--glass:#ffffff85;--line:#ffffffbc;--shadow:#28397124;--accent:#244cc7;--base:#edf0fc;--blue:#aaccff;--lilac:#dfc3fa;--mint:#b3f1e5}
+@media(prefers-color-scheme:dark){:root{--ink:#f4f6ff;--muted:#c5cde5;--glass:#222c4885;--line:#b6c3ee55;--shadow:#090f2470;--accent:#b5c8ff;--base:#11172b;--blue:#253c77;--lilac:#4e2c64;--mint:#16464f}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);background:var(--base);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body{margin:0;min-height:100svh;color:var(--ink);background:var(--base);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 6% 16%,var(--blue),transparent 57%),radial-gradient(ellipse at 92% 15%,var(--lilac),transparent 54%),radial-gradient(ellipse at 83% 95%,var(--mint),transparent 52%)}
-.shell{width:min(1120px,calc(100% - 36px));margin-inline:auto}
-.glass{background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--line),0 15px 45px var(--shadow);-webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%)}
-header{position:sticky;top:14px;z-index:2;margin-top:18px;padding:8px 10px 8px 18px;border-radius:100px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.brand{color:var(--ink);font-size:.82rem;font-weight:800;letter-spacing:.15em}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:.5em;width:fit-content;background:var(--pill);border:1px solid var(--line);border-radius:100px;padding:.5rem .85rem;font-weight:650}
-.hero{padding:clamp(42px,9vw,102px) 0 30px}
-h1{max-width:15ch;margin:0;font-size:clamp(2.65rem,8vw,6rem);line-height:.98;letter-spacing:-.075em;font-weight:780;overflow-wrap:anywhere}
-.hero p{color:var(--muted);font-size:clamp(1rem,2vw,1.26rem);margin:20px 0 0}
-#back{margin:0 0 20px}
-.search{display:flex;align-items:center;gap:12px;border-radius:100px;padding:4px 18px;margin-bottom:24px;max-width:510px;color:var(--muted)}
-input{width:100%;min-width:0;background:transparent;border:0;border-radius:100px;padding:12px 0;color:var(--ink);font:inherit}
+.shell{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.glass{background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--line),0 12px 35px var(--shadow);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
+header{display:flex;align-items:center;justify-content:space-between;padding:30px 0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.brand{font-size:.8rem;font-weight:750;letter-spacing:.16em}
+#back{font-size:.85rem}
+main{padding-top:70px;padding-bottom:125px}
+.search{display:flex;align-items:center;gap:12px;border-radius:100px;padding:4px 18px;width:min(100%,340px);margin:0 auto 64px;color:var(--muted)}
+input{width:100%;min-width:0;background:transparent;border:0;border-radius:100px;padding:8px 0;color:var(--ink);font:inherit}
 input::placeholder{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
-article{min-width:0;border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-article p{color:var(--muted);margin:0;flex:1;overflow-wrap:anywhere}
-h2{font-size:1.27rem;letter-spacing:-.035em;line-height:1.2;margin:4px 0 0;overflow-wrap:anywhere}
-.icon{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--pill),var(--blue));border:1px solid var(--line);color:var(--ink);font-size:1.5rem}
-.meta,footer,#empty{color:var(--muted);font-size:.88rem}
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px;font-size:.88rem}
-footer{padding:22px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:38px 20px;align-items:start}
+.app{min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;border-radius:22px;text-align:center}
+.icon{display:grid;place-items:center;width:88px;height:88px;border-radius:25px;font-size:40px;line-height:1;color:var(--ink);background:linear-gradient(145deg,#ffffff65,transparent 70%),var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 1px #ffffffb0,inset 0 -3px 8px #ffffff25,0 12px 25px var(--shadow);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);transition:transform .18s,box-shadow .18s}
+.app:nth-child(4n+2) .icon{background:linear-gradient(145deg,#ffffff65,transparent 75%),var(--lilac)}
+.app:nth-child(4n+3) .icon{background:linear-gradient(145deg,#ffffff65,transparent 75%),var(--mint)}
+.app:nth-child(4n+4) .icon{background:linear-gradient(145deg,#ffffff65,transparent 75%),var(--blue)}
+.name{max-width:140px;font-size:.85rem;font-weight:550;line-height:1.35;overflow-wrap:anywhere}
+@media(hover:hover){.app:hover .icon{transform:translateY(-5px);box-shadow:inset 0 1px 1px #ffffffb0,0 18px 32px var(--shadow)}}
+.app:active .icon{transform:scale(.94)}
+#empty,footer{color:var(--muted);font-size:.85rem;text-align:center}
+footer{padding:0 0 24px}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){
+.shell{width:calc(100% - 28px)}
+header{padding:calc(22px + env(safe-area-inset-top)) 6px 20px}
+.brand{font-size:.7rem}
+main{padding-top:26px;padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 8px}
+.icon{width:clamp(52px,16vw,70px);height:clamp(52px,16vw,70px);border-radius:22%;font-size:30px}
+.app{gap:8px;border-radius:16px}
+.name{font-size:.72rem;line-height:1.3}
+.search{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;width:min(260px,calc(100% - 56px));margin:0}
+footer{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){.icon{transition:none}}
 </style>
 </head>
 <body>
-<header class="shell glass"><a class="brand" href="/">ALL SERULA</a><a class="pill" href="https://github.com/M93hasan">GitHub <span aria-hidden="true">↗</span></a></header>
-<main class="shell">
-<section class="hero"><a id="back" class="pill" href="/" hidden>← Tüm uygulamalar</a><h1>Uygulama Merkezi</h1><p id="intro">SERULA uygulamaları ve GitHub projeleri.</p></section>
+<header class="shell"><a class="brand" href="/">ALL SERULA</a><a id="back" href="/" hidden>← Tüm uygulamalar</a></header>
+<main class="shell" aria-label="Uygulamalar">
+<h1 class="sr-only">Uygulamalar</h1>
 <label class="search glass"><span aria-hidden="true">⌕</span><span class="sr-only">Proje ara</span><input id="search" type="search" placeholder="Proje ara"></label>
 <div class="grid" id="apps"></div><p id="empty" hidden></p>
 </main>
-<footer class="shell"><p id="sync" role="status">GitHub projeleri yükleniyor…</p></footer>
+<footer class="shell sr-only"><p id="sync" role="status">GitHub projeleri yükleniyor…</p></footer>
 <script>
 const featured=[
 {id:'nesting',name:'SERULA Nesting',icon:'▦',description:'DXF yerleşim ve kesim optimizasyonu.',status:'Web uygulaması',url:'/nesting/',action:'Uygulamayı aç',repo:'nesting'},
@@ -69,7 +83,6 @@ let rendered;
 
 if (path) {
   document.querySelector('#back').hidden = false;
-  document.querySelector('#intro').hidden = true;
   search.closest('label').hidden = true;
 }
 if (!worker) {
@@ -97,15 +110,12 @@ function render() {
   if (key !== rendered) {
     rendered = key;
     root.replaceChildren(...items.map(app => {
-      const card = element('article', '', 'glass');
-      const icon = element('span', app.icon, 'icon');
-      icon.setAttribute('aria-hidden','true');
-      const links = element('div', '', 'links');
       const source = 'https://github.com/M93hasan/' + encodeURIComponent(app.repo);
-      if (app.url) links.append(link(app.url, app.action, 'pill'));
-      links.append(link(source, app.url ? 'Kaynak kodu ↗' : 'GitHub’da aç ↗', app.url ? '' : 'pill'));
-      if (app.download) links.append(link(app.download, 'Android TV test APK sürümü'));
-      card.append(icon, element('h2', app.name), element('p', app.description), element('span', app.status, 'meta'), links);
+      const card = link(app.url || source, '', 'app');
+      card.title = app.action ? app.name + ' · ' + app.action : app.name + ' · GitHub';
+      const icon = element('span', app.icon, 'icon');
+      icon.setAttribute('aria-hidden', 'true');
+      card.append(icon, element('span', app.name, 'name'));
       return card;
     }));
   }
