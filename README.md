@@ -1,19 +1,19 @@
 # ALL SERULA
 
-Tüm SERULA uygulamalarının merkezi web portalı ve proje kataloğu.
+[Uygulama merkezi](https://serula.pages.dev/) Cloudflare Pages üzerinden yayınlanır. `M93hasan/all-serula` deposunun `main` dalına gönderilen değişiklikler üretim dağıtımını tetikler.
 
-| Proje | Depo | Erişim |
-|---|---|---|
-| SERULA Nesting | [nesting](https://github.com/M93hasan/nesting) | [Web](https://serula.site/) |
-| Nesting Pro PC | [serula-nesting-pro-pc](https://github.com/M93hasan/serula-nesting-pro-pc) | [Windows sürümleri](https://github.com/M93hasan/serula-nesting-pro-pc/releases/latest) |
-| Seslen | [seslen](https://github.com/M93hasan/seslen) | [Test web](https://seslen-staging.m93hasan.workers.dev) / [TV test APK sürümü](https://github.com/M93hasan/seslen/releases/tag/v0.4.1-test-20261110) |
-| SERULA Browser | [serula-bowser](https://github.com/M93hasan/serula-bowser) | Hazırlık aşamasında |
+| Yol | Mevcut durum |
+| --- | --- |
+| `/` | Uygulama kataloğu ve arama |
+| `/nesting` | Nesting proje kartı, uygulama `serula.site` üzerinden açılır |
+| `/nesting-pc` | GitHub sürüm bağlantısı, dosya erişimi doğrulama bekliyor |
+| `/seslen` | Test ortamı ve Android TV test sürümü bağlantısı |
+| `/browser` | Android TV tarayıcısı için test APK bağlantısı, gerçek cihaz doğrulaması bekliyor |
 
-## Çalıştırma
-`index.html` statik portalı tarayıcıda açılabilir. Statik hosting ile yayımlanabilir. Canlı adres henüz tanımlanmadı.
+Portal, `M93hasan` hesabındaki herkese açık ve arşivlenmemiş kaynak depoları GitHub API üzerinden tarayıcıda keşfeder. Yeni kartlar otomatik görünür. Uygulamaların derlenmesi, test edilmesi ve katalog yolu üzerinden yayınlanması ayrı entegrasyon çalışmalarıdır.
 
-## Yeni projeler
-Her yeni proje kendi deposunda ve altyapısında kalabilir. Ana portalın `index.html` içindeki `apps` kataloğuna adı, açıklaması, depo adı, doğrulanmış erişim adresi ve durumuyla eklenir. Test sürümleri açıkça etiketlenir. Gizli bilgiler ve erişim anahtarları açık depoya eklenmez.
+## Üretim doğrulaması
 
-## Entegrasyon sınırları
-Mevcut entegrasyon bağlantı tabanlıdır. Ortak kimlik doğrulama, yetkilendirme, yönetim paneli, otomatik katalog keşfi ve özel alan adı henüz uygulanmadı. Mevcut uygulamaların hesapları ve verileri bağımsızdır. Seslen test ortamı gerçek cihazda doğrulanmalıdır. Browser deposu boştur.
+Cloudflare Pages dağıtım geçmişinde üretim dalını, commit kimliğini ve dağıtım sonucunu kontrol edin. Proje kartı, indirme bağlantısı ve uygulamanın gerçek çalışma akışını ayrı ayrı test edin.
+
+Ortak hesaplar, proje erişim yetkileri, merkezi yönetici paneli ve mevcut veri tabanı bağlantıları yol haritasındadır. Test APK’ları, gerçek cihaz doğrulaması tamamlanana kadar test olarak etiketlenir. Gizli değerleri Cloudflare üzerinde yönetin.
