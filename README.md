@@ -1,6 +1,6 @@
 # ALL SERULA
 
-[Uygulama merkezi](https://serula.pages.dev/) Cloudflare Pages üzerinden yayınlanır. `M93hasan/all-serula` deposunun `main` dalına gönderilen değişiklikler üretim dağıtımını tetikler.
+[Uygulama merkezi](https://all.serula.site/) Cloudflare üzerinde `all-serula` Worker’ı (giriş modülü `portal.js`, metin modülü `index.html`) ile yayınlanır.
 
 | Yol | Mevcut durum |
 | --- | --- |
@@ -10,7 +10,7 @@
 | `/seslen` | Test ortamı ve Android TV test sürümü bağlantısı |
 | `/browser` | Android TV tarayıcısı için test APK bağlantısı, gerçek cihaz doğrulaması bekliyor |
 
-Portal, `M93hasan` hesabındaki herkese açık ve arşivlenmemiş kaynak depoları GitHub API üzerinden tarayıcıda keşfeder. Yeni kartlar otomatik görünür. Uygulamaların derlenmesi, test edilmesi ve katalog yolu üzerinden yayınlanması ayrı entegrasyon çalışmalarıdır.
+Portal, `M93hasan` hesabındaki açık GitHub depolarını `/api/serula-projects` üzerinden keşfeder. Worker başarılı sonuçları 55 saniye önbelleğe alır. Katalog açık sekmelerde dakikada bir ve sekmeye dönüldüğünde yenilenir. Uygulamaların derlenmesi, test edilmesi ve katalog yolu üzerinden yayınlanması ayrı entegrasyon çalışmalarıdır.
 
 ## Üretim doğrulaması
 
