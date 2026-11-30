@@ -50,21 +50,46 @@ main{padding-top:26px;padding-bottom:calc(105px + env(safe-area-inset-bottom))}
 footer{padding-bottom:110px}
 }
 @media(prefers-reduced-motion:reduce){.icon{transition:none}}
+
+.browser-welcome{padding-block:clamp(24px,7vh,88px)}
+.browser-panel{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(28px,6vw,72px);padding:clamp(24px,6vw,72px);border-radius:32px}
+.browser-platform{margin:0 0 12px;color:var(--muted);font-weight:650}
+.browser-panel h1{margin:0;font-size:clamp(2.4rem,5.8vw,5rem);line-height:1.04;letter-spacing:-.06em}
+.browser-summary{max-width:35ch;margin:20px 0 28px;color:var(--muted);font-size:clamp(1rem,2vw,1.2rem)}
+.browser-download{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;border-radius:14px;background:var(--accent);color:var(--base);font-weight:750}
+.browser-download:hover{text-decoration:underline}
+.browser-status{margin:16px 0 0;color:var(--muted);font-size:.9rem}
+.browser-art{display:grid;place-items:center;aspect-ratio:16/9;margin:0;background:#101827;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 48px var(--shadow);overflow:hidden}
+.browser-art img{grid-area:1/1;z-index:1;width:100%;height:100%;object-fit:cover}
+.browser-art span{grid-area:1/1;color:#f4f6ff;font-size:3rem}
+@media(max-width:720px){.browser-panel{grid-template-columns:1fr}.browser-art{grid-row:1}}
 </style>
 </head>
 <body>
 <header class="shell"><a class="brand" href="/">ALL SERULA</a><a id="back" href="/" hidden>← Tüm uygulamalar</a></header>
-<main class="shell" aria-label="Uygulamalar">
+<main id="catalog" class="shell" aria-label="Uygulamalar">
 <h1 class="sr-only">Uygulamalar</h1>
 <label class="search glass"><span aria-hidden="true">⌕</span><span class="sr-only">Proje ara</span><input id="search" type="search" placeholder="Proje ara"></label>
 <div class="grid" id="apps"></div><p id="empty" hidden></p>
+</main>
+<main id="browser-welcome" class="shell browser-welcome" hidden>
+  <article class="glass browser-panel" aria-labelledby="browser-title">
+    <div>
+      <p class="browser-platform">Android TV · Test sürümü</p>
+      <h1 id="browser-title">SERULA Browser</h1>
+      <p class="browser-summary">TV kumandanızla web’de gezinin ve videoları büyük ekranda izleyin.</p>
+      <a class="browser-download" href="https://raw.githubusercontent.com/M93hasan/serula-bowser/main/downloads/Serula-Bowser-debug.apk">Test APK’sını indir <span aria-hidden="true">&nbsp;↓</span></a>
+      <p class="browser-status">Gerçek cihaz doğrulaması bekleniyor.</p>
+    </div>
+    <div class="browser-art" aria-hidden="true"><span>◎</span><img id="browser-banner" alt=""></div>
+  </article>
 </main>
 <footer class="shell sr-only"><p id="sync" role="status">GitHub projeleri yükleniyor…</p></footer>
 <script>
 const featured=[
 {id:'nesting',name:'SERULA Nesting',icon:'▦',logo:'https://serula.site/serula-logo.svg',description:'DXF yerleşim ve kesim optimizasyonu.',status:'Web uygulaması',url:'/nesting/',action:'Uygulamayı aç',repo:'nesting'},
 {id:'seslen',name:'Seslen App',icon:'◉',logo:'https://seslen-staging.m93hasan.workers.dev/icon.svg',description:'iPhone üzerinden Android TV’ye sesli ve yazılı mesaj.',status:'Test sürümü · cihaz doğrulaması gerekli',url:'/seslen/',action:'Test uygulamasını aç',download:'https://github.com/M93hasan/seslen/releases/tag/v0.4.1-test-20261110',repo:'seslen'},
-{id:'browser',name:'SERULA Browser',icon:'◎',logo:'/api/serula-browser-logo',description:'Kumandayla kullanılabilen Android TV tarayıcısı ve video oynatıcı.',status:'Android TV test sürümü · gerçek cihaz doğrulaması bekliyor',url:'https://raw.githubusercontent.com/M93hasan/serula-bowser/main/downloads/Serula-Bowser-debug.apk',action:'Android TV test APK’sını indir',repo:'serula-bowser'}
+{id:'browser',name:'SERULA Browser',icon:'◎',logo:'/api/serula-browser-logo',description:'Kumandayla kullanılabilen Android TV tarayıcısı ve video oynatıcı.',status:'Android TV test sürümü · gerçek cihaz doğrulaması bekliyor',url:'/browser/',action:'Tanıtım sayfasını aç',repo:'serula-bowser'}
 ];
 
 const reserved = new Set(['all-serula','admin','account','login','register','downloads','api','status','google-login','google-login.html','assets','examples','dxf-nesting','lazer-kesim-nesting','cnc-nesting','nesting-rehberi','bridge.html','serula-logo.svg','favicon.ico','deploy-version.txt']);
@@ -190,12 +215,25 @@ async function refresh() {
     render();
   }
 }
-search.addEventListener('input', render);
-document.addEventListener('visibilitychange', refresh);
-window.addEventListener('online', refresh);
-render();
-refresh();
-setInterval(refresh, 60000);
+function showBrowserWelcome() {
+  document.title = 'SERULA Browser | ALL SERULA';
+  document.querySelector('#back').hidden = false;
+  document.querySelector('#catalog').hidden = true;
+  document.querySelector('#browser-welcome').hidden = false;
+  const banner = document.querySelector('#browser-banner');
+  banner.addEventListener('error', () => { banner.hidden = true; });
+  banner.src = '/api/serula-browser-logo';
+}
+if (path === 'browser' || path === 'serula-bowser') {
+  showBrowserWelcome();
+} else {
+  search.addEventListener('input', render);
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('online', refresh);
+  render();
+  refresh();
+  setInterval(refresh, 60000);
+}
 </script>
 </body>
 </html>
