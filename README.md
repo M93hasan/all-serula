@@ -1,6 +1,6 @@
 # ALL SERULA
 
-[Uygulama merkezi](https://all.serula.site/) Cloudflare üzerinde `all-serula` Worker’ı (giriş modülü `portal.js`, metin modülü `index.html`) ile yayınlanır.
+[Uygulama merkezi](https://all-serula.m93hasan.workers.dev/) Cloudflare üzerinde `all-serula` Worker’ı (giriş modülü `portal.js`, metin modülü `index.html`) ile yayınlanır.
 
 | Yol | Mevcut durum |
 | --- | --- |
