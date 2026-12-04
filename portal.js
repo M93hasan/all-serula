@@ -54,7 +54,8 @@ export default {
       return new HTMLRewriter().on('a[href="/"]', { element(link) { link.setAttribute("href", "/nesting/"); } }).transform(response);
     }
     const root = pathname.split("/")[1];
-    if (pathname.startsWith("/nesting/") || pathname.startsWith("/api/") || nestingRoots.has(root)) {
+    const isNestingAdmin = pathname === "/admin" || pathname === "/admin/";
+    if (isNestingAdmin || pathname.startsWith("/nesting/") || pathname.startsWith("/api/") || nestingRoots.has(root)) {
       if (pathname.startsWith("/nesting/")) url.pathname = pathname.slice("/nesting".length);
       return env.NESTING.fetch(new Request(url, request));
     }
